@@ -140,13 +140,11 @@ const Posts = (() => {
      `;
 
     card.addEventListener('click', event => {
-    // ALTERAÇÃO 1: cliques dentro do modal de comentários não reabrem o modal
-    if (card.closest('#commentModal')) return;
-
     const button = event.target.closest('[data-action]');
 
     // ALTERAÇÃO 2: clique no corpo do card (fora de botões) abre o modal
     if (!button) {
+        if (card.closest("commentModal")) return;
         handleOpenPostModal(post.id);
         return;
     }
